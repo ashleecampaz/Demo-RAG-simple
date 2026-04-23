@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>RAG - Louis Rosenfeld</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f7f7f7;
+            text-align: center;
+            margin-top: 80px;
+        }
+
+        .container {
+            width: 60%;
+            margin: auto;
+        }
+
+        input[type="text"] {
+            width: 80%;
+            padding: 12px;
+            font-size: 16px;
+        }
+
+        button {
+            padding: 12px 20px;
+            font-size: 16px;
+            background: black;
+            color: white;
+            border: none;
+        }
+
+        .result {
+            margin-top: 30px;
+            text-align: left;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .query {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Consulta IA (RAG)</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+        <input type="text" name="query" placeholder="Haz una pregunta..." required>
+        <button type="submit">Buscar</button>
+    </form>
+
+    {% if response %}
+    <div class="result">
+        <p class="query">Pregunta: {{ query }}</p>
+        <p>{{ response }}</p>
+    </div>
+    {% endif %}
+</div>
+
+</body>
+</html>
