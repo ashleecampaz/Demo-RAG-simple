@@ -24,8 +24,7 @@ Antes de ejecutar el proyecto, asegúrate de contar con lo siguiente:
 * **Ollama** instalado.
 * Modelo **Llama 3** descargado en Ollama.
 * **Docker** instalado y en ejecución.
-
----
+* Crea un archivo  `.env` y agrega la variable `SECRET_KEY` y asignale un valor, esto es necesario para que Django ejecute.
 
 # Ejecución del proyecto
 
